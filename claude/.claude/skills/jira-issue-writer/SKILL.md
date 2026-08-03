@@ -1,6 +1,12 @@
 ---
 name: jira-issue-writer
-description: Writes Jira issue descriptions in the user's preferred house style — a fenced code block of Jira wiki markup with two sections: "h2. Background" (a fast 0-to-100 overview so any senior engineer can pick up the work cold) and "h2. DoD" (Definition of Done — the concrete deliverables). It also proposes a Summary/title and recognizes STUB tickets (a skeleton with bracketed placeholders when context is thin) and SPIKE tickets (time-boxed investigation/discovery work). Use this skill whenever the user asks to create, write, draft, format, or "turn notes into" a Jira issue, ticket, story, task, bug, STUB, or SPIKE — even if they just paste a dump of context and say "make this a ticket."
+description: >-
+  Writes Jira issue descriptions in the user's preferred house style — a fenced code block of Jira wiki markup with two sections: 
+  "h2. Background" (a fast 0-to-100 overview so any senior engineer can pick up the work cold) and "h2. DoD" (Definition of Done 
+  — the concrete deliverables). It also proposes a Summary/title and recognizes STUB tickets (a skeleton with bracketed placeholders 
+  when context is thin) and SPIKE tickets (time-boxed investigation/discovery work). Use this skill whenever the user asks to create, 
+  write, draft, format, or "turn notes into" a Jira issue, ticket, story, task, bug, STUB, or SPIKE — even if they just paste a dump 
+  of context and say "make this a ticket."
 ---
 
 # Jira Issue Writer
@@ -59,7 +65,7 @@ Decide the type from the work itself, and reflect it in the Summary prefix. Defa
 
 - **Normal ticket** — concrete, well-understood implementation work. No prefix.
 - **SPIKE** — time-boxed **investigation / discovery / proof-of-concept** work whose output is *knowledge or a decision*, not shipped functionality. Tells: the ask is to "figure out," "evaluate," "explore," "prototype," or to produce an EDD/ADR/recommendation. Prefix the Summary with `SPIKE`. The DoD for a spike is usually findings, a demo, and/or a written-and-accepted decision doc. SPIKEs almost always result in follow-on tickets being created for any implementation work uncovered -- include "Create follow-on tickets for implementation work identified" as a DoD item. Do not put production code in a SPIKE DoD.
-- **STUB** — used when **there isn't enough context yet to write a complete ticket.** Capture the skeleton of what's known and drop **bracketed placeholders** for everything that still needs refinement, e.g. `[link to the ADR once it exists]` or `[confirm with ~ericwyles whether this blocks TFN-323]`. The placeholder should name *what's missing and who/what resolves it*, so a future editor knows exactly what to fill. Prefix the Summary with `STUB`.
+- **STUB** — used when **there isn't enough context yet to write a complete ticket.** Capture the skeleton of what's known and drop **bracketed placeholders** for everything that still needs refinement, e.g. `[link to the ADR once it exists]` or `[confirm with ~joebob whether this blocks TFN-323]`. The placeholder should name *what's missing and who/what resolves it*, so a future editor knows exactly what to fill. Prefix the Summary with `STUB`.
 
 A ticket can be thin *and* investigative — if so, lead with the prefix that's most useful to the user (usually `STUB`, since incompleteness is the more urgent signal) and let the bracketed placeholders carry the rest.
 
@@ -96,7 +102,7 @@ This is the target quality and shape. Note the imperative, outcome-focused DoD a
 ```
 h2. Background
 
-While creating the Argo Workflow Tenant for M&SWP in TFN-323, I ran into limitations around External Secret CRs. Eric and I agreed to pursue the conversation on shifting to ClusterExternalSecret and ClusterSecretStore resources for UDS Packages in PBME. This will be blocking for TFN-323, unless SUBMEPP wishes to prioritize this effort (in which case we will implement a workaround solution in the Argo Workflow Template to incorporate the existing pattern for External Secrets).
+While creating the Argo Workflow Tenant for Mission App in TFN-323, I ran into limitations around External Secret CRs. Joe Bob and I agreed to pursue the conversation on shifting to ClusterExternalSecret and ClusterSecretStore resources for UDS Packages in the Mission Hero Enviornment. This will be blocking for TFN-323, unless SUBMEPP wishes to prioritize this effort (in which case we will implement a workaround solution in the Argo Workflow Template to incorporate the existing pattern for External Secrets).
 
 h2. DoD
 
